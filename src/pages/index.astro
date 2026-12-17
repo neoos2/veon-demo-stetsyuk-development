@@ -1,0 +1,411 @@
+---
+// Stetsyuk Development — головна. Концепція «Два горизонти» (design/concept.md). Тексти й факти — лише veon/client.json.
+import { Image, getImage } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Icon from "../components/Icon.astro";
+import Gallery from "../components/Gallery.astro";
+import "../styles/page.css";
+
+import logoDark from "../assets/img/logo-dark.png";
+import logoLight from "../assets/img/logo-light.png";
+import heroHome from "../assets/img/h1-main.jpg";
+import heroAsset from "../assets/img/five-oceans-facade.webp";
+import founder from "../assets/img/founder.webp";
+import viewingPhoto from "../assets/img/h3-src-1.webp";
+import foEntrance from "../assets/img/fo-gal-2.webp";
+import munduk from "../assets/img/munduk.jpg";
+import tennessee from "../assets/img/tennessee.jpg";
+import portugal from "../assets/img/portugal.webp";
+
+import h1a from "../assets/img/h1-main.jpg";
+import h1b from "../assets/img/h1-2.jpg";
+import h1c from "../assets/img/h1-3.jpg";
+import h1d from "../assets/img/h1-4.jpg";
+import h1e from "../assets/img/h1-5.webp";
+import h1f from "../assets/img/h1-6.webp";
+import h2a from "../assets/img/h2-main.jpg";
+import h2b from "../assets/img/h2-2.webp";
+import h2c from "../assets/img/h2-3.webp";
+import h2d from "../assets/img/h2-4.webp";
+import h2e from "../assets/img/h2-5.webp";
+import h2f from "../assets/img/h2-6.webp";
+import h3a from "../assets/img/h3-src-2.webp";
+import h3b from "../assets/img/h3-src-1.webp";
+import h3c from "../assets/img/h3-src-3.webp";
+import h3d from "../assets/img/h3-src-4.webp";
+import h3e from "../assets/img/h3-src-5.webp";
+import h3f from "../assets/img/h3-src-6.webp";
+
+const SOON = "Розділ у розробці";
+const TEL = "tel:+380933832499";
+const TEL_LABEL = "+380 93 383 24 99";
+const wa = (phone: string, text: string) => `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+const WA_UA = "380933832499";
+const WA_BALI = "6281139068068";
+const waUa = wa(WA_UA, "Добрий день! Пишу з сайту Stetsyuk Development. Хочу отримати консультацію.");
+const waBali = wa(WA_BALI, "Добрий день! Цікавлять інвестиційні проєкти Stetsyuk Development на Балі.");
+const waViewing = wa(WA_UA, "Добрий день! Хочу записатися на перегляд котеджів у КМ «Зоряне».");
+const waFiveOceans = wa(WA_BALI, "Добрий день! Цікавить Five Oceans Residence (Балі). Надішліть, будь ласка, фінмодель і актуальну наявність лотів.");
+const waPartner = wa(WA_BALI, "Добрий день! Хочу обговорити партнерство зі Stetsyuk Development.");
+const TG = "https://t.me/stetsyukdevelopment";
+const IG = "https://www.instagram.com/stetsyuk_development/";
+const MAP_UA = "https://www.google.com/maps/search/?api=1&query=50.289278,30.698978";
+const MAP_BALI = "https://www.google.com/maps/search/?api=1&query=-8.652702,115.145787";
+
+const nav = [
+  { href: "#kotedzhi", label: "Котеджі" },
+  { href: "#pereglyad", label: "Перегляд" },
+  { href: "#zasnovnyk", label: "Засновник" },
+  { href: "#investytsii", label: "Інвестиції" },
+  { href: "#kontakty", label: "Контакти" },
+];
+
+const houses = [
+  {
+    name: "Одноповерховий будинок з мансардою",
+    area: "172,8 м²",
+    areaNote: "площа будинку: 150 м² і мансарда 75 м²",
+    plot: "10 соток",
+    price: "$220 000",
+    images: [h1a, h1b, h1c, h1d, h1e, h1f],
+    caption: "Візуалізація",
+    wa: wa(WA_UA, "Добрий день! Цікавить одноповерховий будинок з мансардою 172,8 м² у КМ «Зоряне». Хочу приїхати на перегляд."),
+  },
+  {
+    name: "Двоповерховий будинок у стилі барнхаус",
+    area: "196 м²",
+    areaNote: "площа будинку",
+    plot: "7 соток",
+    price: null,
+    images: [h2a, h2b, h2c, h2d, h2e, h2f],
+    caption: "Візуалізація",
+    wa: wa(WA_UA, "Добрий день! Підкажіть, будь ласка, актуальну ціну: двоповерховий будинок у стилі барнхаус 196 м² у КМ «Зоряне». Хочу приїхати на перегляд."),
+  },
+  {
+    name: "Двоповерховий котедж",
+    area: "223 м²",
+    areaNote: "площа будинку",
+    plot: "10 соток",
+    price: "$185 000",
+    images: [h3a, h3b, h3c, h3d, h3e, h3f],
+    caption: "Фото збудованого будинку",
+    wa: wa(WA_UA, "Добрий день! Цікавить двоповерховий котедж 223 м² у КМ «Зоряне». Хочу приїхати на перегляд."),
+  },
+];
+
+const inDevelopment = [
+  { name: "Балі — Мундук", img: munduk, alt: "Візуалізація проєкту в горах Балі, Мундук" },
+  { name: "США — Теннессі", img: tennessee, alt: "Візуалізація проєкту Tiba у Теннессі, США" },
+  { name: "ЄС — Португалія", img: portugal, alt: "Візуалізація проєкту в Португалії" },
+];
+
+// LCP preload for the first horizon frame (R-203): the same srcset the <img> uses.
+const heroWidths = [480, 800, 1100, 1600];
+const heroSizes = "(min-width: 768px) 58vw, 100vw";
+const heroPre = await getImage({ src: heroHome, widths: heroWidths, sizes: heroSizes, format: "webp", quality: 70 });
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Stetsyuk Development",
+  telephone: "+380933832499",
+  sameAs: [IG],
+  founder: { "@type": "Person", name: "Владислав Стецюк", jobTitle: "Засновник і власник" },
+  contactPoint: [{
+    "@type": "ContactPoint", telephone: "+380933832499", contactType: "sales", areaServed: "UA",
+    availableLanguage: ["uk"],
+    hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "18:00" },
+  }],
+  address: { "@type": "PostalAddress", addressLocality: "Бориспіль", addressRegion: "Київська обл.", addressCountry: "UA" },
+};
+---
+<Base
+  lang="uk"
+  title="Котеджі під Києвом і вілли на Балі — Stetsyuk Development"
+  description="Котеджі 150–223 м² у Вишеньках, 40 хв до Києва, і Five Oceans Residence на Балі, зданий у 2026. Перегляд — відділ продажу в Борисполі."
+>
+  <Fragment slot="head">
+    <link rel="preload" as="image" type="image/webp" imagesrcset={heroPre.srcSet.attribute} imagesizes={heroSizes} fetchpriority="high" data-rec="R-203" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} data-rec="SE-R007,SE-R006" />
+  </Fragment>
+
+  <header class="site-header" slot="header" data-rec="R-102">
+    <div class="container site-header__inner">
+      <a class="logo" href="#top" aria-label="Stetsyuk Development, на початок сторінки">
+        <Image src={logoDark} alt="" widths={[160, 320]} sizes="113px" format="webp" loading="eager" />
+      </a>
+      <nav class="nav" aria-label="Розділи сторінки">
+        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      </nav>
+      <a class="header-tel" href={TEL} data-rec="R-101" aria-label={`Подзвонити: ${TEL_LABEL}`}><Icon name="phone" size={18} /><span>{TEL_LABEL}</span></a>
+      <a class="btn header-wa" href={waUa}><Icon name="whatsapp" size={18} />WhatsApp</a>
+      <div class="header-lang"><span aria-current="true">UA</span><FutureLink note={SOON}>EN</FutureLink></div>
+      <details class="mnav" data-mnav>
+        <summary aria-label="Відкрити меню"><Icon name="menu" class="icon--menu" size={22} /><Icon name="close" class="icon--close" size={22} /></summary>
+        <div class="mnav__panel">
+          <nav class="mnav__links" aria-label="Розділи сторінки">
+            {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+          </nav>
+          <div class="mnav__contacts">
+            <a class="btn btn--primary" href={TEL}><Icon name="phone" size={18} />{TEL_LABEL}</a>
+            <a class="btn" href={waUa}><Icon name="whatsapp" size={18} />WhatsApp Україна</a>
+            <a class="btn" href={waBali}><Icon name="whatsapp" size={18} />WhatsApp Балі</a>
+            <a class="btn" href={TG}><Icon name="telegram" size={18} />Telegram</a>
+          </div>
+          <div class="small muted">Мова: UA, <FutureLink note={SOON}>EN</FutureLink></div>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <!-- 1. Перший екран: що і де, одна дія, два горизонти -->
+  <Section id="hero" class="hero" rec="R-101,R-103,GA-R005" label="Перший екран">
+    <div class="container grid12 hero__text">
+      <h1 data-rec="R-101,SE-R006,SE-R005,SE-R007,SE-R011">Котеджі під Києвом і вілли на Балі</h1>
+      <p class="hero__lead">Будинки 150–223 м² у Вишеньках, 40 хвилин до центру Києва. Five Oceans Residence у Чангу здано в I кварталі 2026.</p>
+      <div class="hero__actions" data-rec="R-101,GA-R003,MA-R005">
+        <a class="btn btn--primary" href={TEL}><Icon name="phone" size={18} />Подзвонити</a>
+        <a class="btn" href={waUa}><Icon name="whatsapp" size={18} />WhatsApp</a>
+      </div>
+    </div>
+    <div class="horizons" data-rec="R-103">
+      <a class="horizon" href="#kotedzhi">
+        <span class="horizon__text">
+          <span class="horizon__title">Жити під <span class="nowrap">Києвом<Icon name="arrow" class="horizon__arrow" size={28} /></span></span>
+          <span class="horizon__facts"><span>Вишеньки</span><span>2 містечка</span><span>будинки 150–223 м²</span></span>
+        </span>
+        <span class="horizon__media">
+          <Image src={heroHome} alt="" widths={heroWidths} sizes={heroSizes} format="webp" quality={70} loading="eager" fetchpriority="high" data-rec="R-201,R-203,R-210" />
+        </span>
+      </a>
+      <a class="horizon zone-dark" href="#investytsii">
+        <span class="horizon__text">
+          <span class="horizon__title">Інвестувати: Балі та <span class="nowrap">США<Icon name="arrow" class="horizon__arrow" size={28} /></span></span>
+          <span class="horizon__facts"><span>Five Oceans: 61 лот, здано I кв. 2026</span><span>ще 3 проєкти в розробці</span></span>
+        </span>
+        <span class="horizon__media">
+          <Image src={heroAsset} alt="" widths={[480, 800, 1100, 1400]} sizes={heroSizes} format="webp" quality={70} loading="eager" data-rec="R-201,R-210" />
+        </span>
+      </a>
+    </div>
+  </Section>
+
+  <!-- 2. Котеджі -->
+  <Section id="kotedzhi" class="section" rec="R-103,R-104,SE-R005,SE-R011" label="Котеджі у Вишеньках">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="h2">Котеджі у Вишеньках під Києвом</h2>
+        <p>Закриті містечка з охороною, асфальтованими дорогами й дитячими майданчиками. Будинки з керамоблоку на ділянках 7–10 соток.</p>
+      </div>
+      <ul class="towns" data-rec="SE-R011">
+        <li class="town">
+          <h3 class="town__name">КМ «Зоряне»</h3>
+          <p class="town__place">Вишеньки, вул. Придніпровська. Будинки 150–200 м²</p>
+          <FutureLink note={SOON}>Про містечко</FutureLink>
+        </li>
+        <li class="town">
+          <h3 class="town__name">Котеджі на Київській</h3>
+          <p class="town__place">Вишеньки, 40 хв до центру Києва. Одноповерхові котеджі</p>
+          <FutureLink note={SOON}>Про містечко</FutureLink>
+        </li>
+      </ul>
+
+      <div class="plates">
+        {houses.map((h, i) => (
+          <article class:list={["plate", i % 2 === 1 && "plate--flip"]} data-rec="R-104,SE-R005" aria-labelledby={`house-${i}`}>
+            <Gallery images={h.images} alt={`${h.name}, ${h.area}`} caption={h.caption} label={`Фото: ${h.name}`} reveal />
+            <div class="plate__body" data-reveal>
+              <h3 class="plate__name" id={`house-${i}`}>{h.name}</h3>
+              <p class="plate__area">{h.area}<span>{h.areaNote}</span></p>
+              <dl class="facts" data-rec="R-113">
+                <div><dt>Містечко</dt><dd>КМ «Зоряне», Вишеньки</dd></div>
+                <div><dt>Ділянка</dt><dd>{h.plot}</dd></div>
+                <div><dt>Ціна</dt><dd>{h.price ? <span class="plate__price">{h.price}</span> : <span class="plate__price--ask">Ціну надішлемо у WhatsApp</span>}</dd></div>
+              </dl>
+              <p class="plate__note">Місце для паркування авто, машинна штукатурка.</p>
+              <div class="plate__actions">
+                <a class="btn" href={h.wa}><Icon name="whatsapp" size={18} />{h.price ? "Запитати у WhatsApp" : "Дізнатися ціну у WhatsApp"}</a>
+                <FutureLink note={SOON}>Деталі</FutureLink>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- 3. Перегляд -->
+  <Section id="pereglyad" class="section zone-band" rec="R-106" label="Приїхати на перегляд">
+    <div class="container viewing">
+      <div class="viewing__main">
+        <h2 class="h2">Приїхати на перегляд</h2>
+        <p class="viewing__hours">Відділ продажу в Борисполі, пн–пт 9:00–18:00</p>
+        <div class="viewing__addr">
+          <Icon name="pin" size={22} />
+          <p>Котеджне містечко «Зоряне», вул. Придніпровська, Вишеньки, Київська обл., 08341. <a class="textlink" href={MAP_UA}>Відкрити на карті</a></p>
+        </div>
+        <div class="viewing__actions">
+          <a class="btn btn--primary" href={TEL}><Icon name="phone" size={18} />Записатися на перегляд</a>
+          <a class="btn" href={waViewing}><Icon name="whatsapp" size={18} />Записатися у WhatsApp</a>
+        </div>
+      </div>
+      <figure class="viewing__photo">
+        <Image src={viewingPhoto} alt="Збудований котедж, КМ «Зоряне», Вишеньки" widths={[400, 560, 700]} sizes="(min-width: 1024px) 560px, calc(100vw - 40px)" format="webp" quality={72} loading="lazy" data-rec="R-201,R-210" />
+        <figcaption>Фото збудованого будинку, КМ «Зоряне», Вишеньки</figcaption>
+      </figure>
+    </div>
+  </Section>
+
+  <!-- 4. Засновник: межа світлої і темної зони -->
+  <Section id="zasnovnyk" class="founder" rec="R-113" label="Засновник">
+    <div class="founder__bg-dark" aria-hidden="true"></div>
+    <div class="founder__text">
+      <h2 class="h2">Владислав Стецюк — засновник</h2>
+      <p>Мене звати Владислав Стецюк, я власник і засновник міжнародної девелоперської компанії Stetsyuk Development Group.</p>
+      <p>Понад 16 років ми створюємо нерухомість у трьох країнах — США, Україні та Індонезії. Для мене девелопмент — це не про бетон і квадратні метри. Це про якісне життя, яке наповнює стіни.</p>
+      <details class="founder__more">
+        <summary>Читати далі</summary>
+        <p>Сьогодні ми пропонуємо готові вілли на Балі, котеджі під Києвом у закритих містечках та інвестиційні проєкти у США. Найближчим часом виходимо на ринки Європи та Латинської Америки — і відкриваємо ці горизонти разом із нашими партнерами.</p>
+        <p>Я особисто запрошую вас долучитися до спільноти інвесторів Stetsyuk Development Group і разом будувати майбутнє з цінністю та потенціалом.</p>
+      </details>
+    </div>
+    <figure class="founder__photo">
+      <Image src={founder} alt="Владислав Стецюк, засновник Stetsyuk Development" widths={[360, 540, 800, 1080]} sizes="(min-width: 1024px) 38vw, min(100vw - 40px, 420px)" format="webp" quality={74} loading="lazy" data-rec="R-201,R-210" />
+    </figure>
+    <div class="founder__facts zone-dark" id="dosvid">
+      <dl class="dosvid">
+        <div><dt>16+</dt><dd>років у девелопменті</dd></div>
+        <div><dt>200+</dt><dd>збудованих будинків</dd></div>
+        <div><dt>3</dt><dd>країни: Україна, Індонезія, США</dd></div>
+      </dl>
+    </div>
+  </Section>
+
+  <!-- 5. Інвестиції (темна мова активу) -->
+  <Section id="investytsii" class="inv zone-dark" rec="R-103,R-107" label="Інвестиції: Балі та США">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="h2">Інвестиції: Балі та США</h2>
+      </div>
+
+      <h3 class="inv__group-title">Реалізовано</h3>
+      <article class="fo" data-rec="R-107" aria-labelledby="fo-title">
+        <h4 class="fo__title" id="fo-title">Five Oceans Residence</h4>
+        <p class="fo__status">Здано в I кварталі 2026</p>
+        <figure class="fo__media" data-reveal>
+          <Image src={foEntrance} alt="Вхід до Five Oceans Residence з назвою комплексу" widths={[480, 800, 1000]} sizes="(min-width: 1440px) 1360px, calc(100vw - 40px)" format="webp" quality={72} loading="lazy" data-rec="R-201,R-210" />
+          <figcaption>Five Oceans Residence, Чангу, Балі</figcaption>
+        </figure>
+        <dl class="fo__facts" data-reveal>
+          <div><dt>44</dt><dd>вілли</dd></div>
+          <div><dt>17</dt><dd>апартаментів</dd></div>
+          <div><dt>1000 м²</dt><dd>комерційної зони</dd></div>
+          <div><dt>61</dt><dd>лот</dd></div>
+        </dl>
+        <p class="fo__addr">Jl. Karang Suwung, Tibubeneng, Kuta Utara, Badung, Bali 80361</p>
+        <blockquote class="fo__quote">
+          <p>Девелопер не забирає прибуток, доки інвестор не повернув вкладене.</p>
+          <footer>Модель участі для інвестора</footer>
+        </blockquote>
+        <div class="fo__actions">
+          <a class="btn btn--primary" href={waFiveOceans}><Icon name="whatsapp" size={18} />Написати про Five Oceans</a>
+          <FutureLink note={SOON}>Детальніше</FutureLink>
+          <a class="textlink" href="#zasnovnyk">Засновник: Владислав Стецюк</a>
+        </div>
+      </article>
+
+      <h3 class="inv__group-title">В розробці</h3>
+      <ul class="dev" data-rec="R-107">
+        {inDevelopment.map((p) => (
+          <li class="dev__row">
+            <div class="dev__thumb"><Image src={p.img} alt={p.alt} widths={[160, 320]} sizes="(min-width: 768px) 160px, 96px" format="webp" quality={70} loading="lazy" data-rec="R-201,R-210" /></div>
+            <div class="dev__info"><h4 class="dev__name">{p.name}</h4><p class="dev__status">В розробці, візуалізація</p></div>
+            <div class="dev__actions">
+              <a class="textlink" href={TG}><Icon name="telegram" size={18} />Дізнатися першим</a>
+              <FutureLink note={SOON}>Детальніше</FutureLink>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div class="partner">
+        <p>Партнерство: спів-девелопмент, партнерства з фондами, токенізація нерухомості, реферальна програма.</p>
+        <div class="partner__actions">
+          <a class="textlink" href={waPartner}><Icon name="whatsapp" size={18} />Обговорити партнерство</a>
+          <FutureLink note={SOON}>Партнерство</FutureLink>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 6. Контакти: два офіси-горизонти -->
+  <Section id="kontakty" label="Контакти">
+    <div class="container contacts-head">
+      <h2 class="h2">Контакти</h2>
+    </div>
+    <div class="office">
+      <div class="container office__inner">
+        <div class="office__head">
+          <h3 class="office__title">Котеджі, Україна</h3>
+          <p class="office__sub">Відділ продажу: Бориспіль, пн–пт 9:00–18:00</p>
+        </div>
+        <ul class="office__list">
+          <li><a class="office__tel" href={TEL}>{TEL_LABEL}</a></li>
+          <li><a href={waUa}><Icon name="whatsapp" size={20} />WhatsApp</a></li>
+          <li><a href={TG}><Icon name="telegram" size={20} />Telegram</a></li>
+          <li><a href={IG}><Icon name="instagram" size={20} />Instagram</a></li>
+        </ul>
+        <div class="office__addr">
+          <p>Котеджне містечко «Зоряне», вул. Придніпровська, Вишеньки, Київська обл., 08341</p>
+          <a href={MAP_UA}><Icon name="pin" size={20} />Відкрити на карті</a>
+        </div>
+      </div>
+    </div>
+    <div class="office zone-dark">
+      <div class="container office__inner">
+        <div class="office__head">
+          <h3 class="office__title">Інвестиції, Балі</h3>
+          <p class="office__sub">Five Oceans Residence і проєкти в розробці</p>
+        </div>
+        <ul class="office__list">
+          <li><a class="office__tel" href={waBali}>+62 811 3906 8068</a></li>
+          <li><a href={waBali}><Icon name="whatsapp" size={20} />WhatsApp Балі</a></li>
+          <li><a href={TG}><Icon name="telegram" size={20} />Telegram</a></li>
+        </ul>
+        <div class="office__addr">
+          <p>Five Oceans Residence, Jl. Karang Suwung, Tibubeneng, Kuta Utara, Badung, Bali 80361</p>
+          <a href={MAP_BALI}><Icon name="pin" size={20} />Відкрити на карті</a>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <footer class="site-footer zone-dark" slot="footer">
+    <div class="container site-footer__inner">
+      <a class="logo" href="#top" aria-label="Stetsyuk Development, на початок сторінки">
+        <Image src={logoLight} alt="" widths={[160, 320]} sizes="122px" format="webp" loading="lazy" />
+      </a>
+      <nav aria-label="Розділи сторінки, футер">
+        <ul>
+          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="footer-pages">
+        <FutureLink note={SOON}>Про компанію</FutureLink>
+        <FutureLink note={SOON}>Партнерство</FutureLink>
+        <FutureLink note={SOON}>Політика конфіденційності</FutureLink>
+        <FutureLink note={SOON}>English</FutureLink>
+      </div>
+      <p class="site-footer__copy">© 2026 Stetsyuk Development</p>
+    </div>
+  </footer>
+
+  <div class="mbar" data-mbar slot="footer" data-rec="R-101,GA-R003,MA-R005" aria-label="Швидкий зв'язок" role="region">
+    <a class="btn btn--primary" href={TEL}><Icon name="phone" size={18} />Подзвонити</a>
+    <a class="btn" href={waUa} data-mbar-wa data-ua={waUa} data-bali={waBali}><Icon name="whatsapp" size={18} /><span class="mbar__wa-label">WhatsApp</span></a>
+  </div>
+
+  <script src="../scripts/page.ts"></script>
+</Base>

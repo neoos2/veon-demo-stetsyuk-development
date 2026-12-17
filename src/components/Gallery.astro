@@ -1,0 +1,37 @@
+---
+// House gallery: 6 frames from the client's card. No JS: a swipeable scroll-snap strip.
+// With JS (src/scripts/page.ts): stacked frames with a cross-fade, arrows, keys and swipe.
+// Frames are lazy and stay display:none until they are about to be shown (R-202).
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Icon from "./Icon.astro";
+interface Props { images: ImageMetadata[]; alt: string; caption: string; label: string; reveal?: boolean; }
+const { images, alt, caption, label, reveal = false } = Astro.props;
+const sizes = "(min-width: 1024px) 760px, calc(100vw - 40px)";
+---
+<div class="gallery" data-gallery role="group" aria-roledescription="галерея" aria-label={label} data-rec="R-202,R-201,R-210" data-reveal={reveal ? "" : undefined}>
+  <div class="gallery__frames" tabindex="-1">
+    {images.map((img, i) => (
+      <Image
+        src={img}
+        alt={`${alt}, кадр ${i + 1} з ${images.length}`}
+        widths={[400, 640, 760, 1000, 1200].filter((w) => w <= img.width)}
+        sizes={sizes}
+        format="webp"
+        quality={68}
+        loading="lazy"
+        decoding="async"
+        class:list={["gallery__img", i === 0 && "is-ready is-active"]}
+        data-index={i}
+      />
+    ))}
+  </div>
+  <div class="gallery__bar">
+    <p class="gallery__caption">{caption}</p>
+    <div class="gallery__ctrl">
+      <span class="gallery__count" aria-live="polite"><span data-current>1</span> з {images.length}</span>
+      <button type="button" class="gallery__btn" data-prev aria-label="Попередній кадр"><Icon name="prev" /></button>
+      <button type="button" class="gallery__btn" data-next aria-label="Наступний кадр"><Icon name="next" /></button>
+    </div>
+  </div>
+</div>

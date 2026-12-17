@@ -1,0 +1,72 @@
+/* Hallmark · shape: two-horizons (hero → kotedzhi → pereglyad → zasnovnyk → investytsii → kontakty) · genre: modern-minimal · theme: custom · job: buy+visit · idea: "Два горизонти одного девелопера: світла мова дому, темна мова активу, між ними засновник" · vibe: "тепле поле, нічний актив, широкі літери, спокій"
+ * paper: #ECE8DF · accent: #173E4B (темна зона #BAC7D3) · display: Prosto One · body: Wix Madefor Text · hero: великий H1 на світлому полі, дві смуги-горизонти на всю ширину (світла — котеджі, темна — інвестиції) · nav: видиме меню + tel + WhatsApp · footer: темний, без гігантського вордмарка · imagery: client photos · signature: фон темніє на портреті засновника; контакти — два офіси-горизонти
+ * axes: light/geometric-sans/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery (renders of the client), every render is captioned «Візуалізація», real photos «Фото збудованого будинку» */
+/* Hallmark · waive 24b · .founder__bg-dark margin-top · the dark field must start at the middle of the founder portrait (signature), the value follows the portrait size, not the spacing scale */
+/* Hallmark · answer 11 · horizon frame scales to 1.03 on hover · effect 2 of concept.md «Движение»: the whole band is one link */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md); values from design/concept.md (veon-concept). */
+:root {
+  /* light zone: дім */
+  --paper: #ECE8DF;
+  --paper-band: #E1DCD0;
+  --ink: #151917;
+  --ink-muted: #4F5550;
+  --petrol: #173E4B;
+  --on-petrol: #FFFFFF;
+  --line: #C9CCC6;
+  /* dark zone: актив */
+  --night: #151917;
+  --night-surface: #1F2522;
+  --night-ink: #ECE8DF;
+  --night-muted: #A3ACA8;
+  --logo-blue: #BAC7D3;
+
+  /* semantic tokens (remapped per zone) */
+  --color-bg: var(--paper);
+  --color-band: var(--paper-band);
+  --color-text: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-accent: var(--petrol);
+  --color-on-accent: var(--on-petrol);
+  --color-accent-ink: var(--on-petrol);
+  --color-border: var(--ink);
+  --color-line: var(--line);
+
+  --font-display: "Prosto One", "Prosto Fallback", system-ui, sans-serif;
+  --font-body: "Wix Madefor Text", "Wix Fallback", system-ui, sans-serif;
+
+  --fs-h1: clamp(2.375rem, 1.4rem + 3.9vw, 5rem);
+  --fs-h2: clamp(2rem, 1.45rem + 2.2vw, 3.25rem);
+  --fs-big: clamp(1.75rem, 1.2rem + 2.1vw, 3.5rem);
+  --fs-h3: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+  --fs-lead: clamp(1rem, .9rem + .35vw, 1.1875rem);
+  --fs-text: clamp(1rem, .96rem + .15vw, 1.0625rem);
+  --fs-small: .875rem;
+
+  --s-1: .5rem; --s-2: 1rem; --s-3: 1.5rem; --s-4: 2rem; --s-6: 3rem; --s-8: 4rem; --s-12: 6rem; --s-16: 8rem; --s-20: 10rem;
+
+  --radius: 2px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --space: clamp(1.25rem, .4rem + 3vw, 3rem);
+  --container: 1360px;
+  --gap: 1.5rem;
+  --header-h: 64px;
+  --tap: 48px;
+}
+@media (min-width: 1024px) { :root { --header-h: 80px; } }
+
+.zone-dark {
+  --color-bg: var(--night);
+  --color-band: var(--night-surface);
+  --color-text: var(--night-ink);
+  --color-muted: var(--night-muted);
+  --color-accent: var(--logo-blue);
+  --color-on-accent: var(--night);
+  --color-accent-ink: var(--night);
+  --color-border: var(--night-ink);
+  --color-line: var(--night-surface);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+.zone-band { background: var(--color-band); color: var(--color-text); }
